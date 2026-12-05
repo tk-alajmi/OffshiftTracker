@@ -18,176 +18,8 @@ const plans={
  ['ab-crunch','Machine ab crunch','10–15','Use a light load and keep 3–4 reps in reserve. Skip if uncomfortable or unavailable.'],
  ['reverse-fly','Reverse pec deck','12–15','Use a light load. Set the handles near shoulder height and move slowly.']
  ]};
-const guides={
- "leg-press": [
-  "Put feet about shoulder-width on the plate. Adjust the seat so you can bend your knees without your hips rolling off the pad.",
-  "Press through your whole foot. Keep knees in line with your toes and finish just short of locking them. Lower until just before your low back starts to lift.",
-  "M20 93H163 M42 82L24 49 M42 82H63 M121 91L132 50 M107 68L139 77",
-  [
-   "M35 54L54 80 79 61 111 70 M44 70L61 76",
-   "M35 54L54 80 85 77 119 68 M44 70L61 76"
-  ],
-  [
-   30,
-   46
-  ]
- ],
- "chest-press": [
-  "Set the seat so handles line up with mid-chest. Plant your feet and keep your back on the pad.",
-  "Press forward with wrists straight and elbows slightly below shoulder height. Return slowly without letting elbows drift far behind your body.",
-  "M24 93H158 M48 36V79H72 M59 79V92 M143 91V38H99 M107 41L110 65",
-  [
-   "M56 42L57 76 80 77 85 91 M57 49L74 63 91 54",
-   "M56 42L57 76 80 77 85 91 M57 49L82 54 113 55"
-  ],
-  [
-   55,
-   31
-  ]
- ],
- "lat-pulldown": [
-  "Set the thigh pad snugly over your legs and plant your feet. Hold the bar just wider than your shoulders.",
-  "Lean back slightly and drive elbows down, bringing the bar toward your upper chest. Let it rise slowly. Don’t swing or pull behind your neck.",
-  "M20 93H158 M135 93V13H69 M54 79H85 M67 79V92 M75 71H102",
-  [
-   "M61 40L67 75 87 77 88 92 M61 48L66 33 69 22 M52 22H86 M69 13V22",
-   "M61 40L67 75 87 77 88 92 M61 48L69 66 88 49 M78 49H99 M69 13L88 49"
-  ],
-  [
-   59,
-   31
-  ]
- ],
- "leg-curl": [
-  "Align the side of your knee with the hinge. Put the roller just above the heel and secure the thigh pad.",
-  "Curl the roller down and back without lifting your hips. Return slowly without letting the stack slam.",
-  "M22 93H151 M44 42V75H84 M61 75V92 M85 73L110 74 M90 75L105 88",
-  [
-   "M52 46L55 72 87 73 119 76 M55 55L72 65 85 65",
-   "M52 46L55 72 87 73 74 91 M55 55L72 65 85 65"
-  ],
-  [
-   51,
-   35
-  ]
- ],
- "lateral-raise": [
-  "Adjust the seat so the elbow pads meet your outer upper arms just above the elbows, with feet flat.",
-  "Lead with your elbows and lift out to the sides to no higher than shoulder level. Keep shoulders down and don’t lean back.",
-  "M31 92H146 M80 74H100 M90 74V91 M39 68H67 M112 68H141",
-  [
-   "M90 42V75 M90 49L68 50 63 69 M90 49L112 50 117 69 M90 74L74 81 72 91 M90 74L106 81 108 91",
-   "M90 42V75 M90 49L65 49 49 53 M90 49L115 49 131 53 M90 74L74 81 72 91 M90 74L106 81 108 91"
-  ],
-  [
-   90,
-   32
-  ]
- ],
- "leg-extension": [
-  "Line up your knees with the hinge and set the front roller just above your ankles. Keep your back against the pad.",
-  "Straighten the knees smoothly in a comfortable range. Pause briefly, then lower slowly. Don’t kick or swing.",
-  "M22 93H151 M44 42V75H84 M61 75V92 M86 72L105 87 M91 70H106",
-  [
-   "M52 46L55 72 87 73 86 91 M55 55L72 65 84 64",
-   "M52 46L55 72 87 73 117 73 M55 55L72 65 84 64"
-  ],
-  [
-   51,
-   35
-  ]
- ],
- "row": [
-  "Set the seat so the handles are around lower-chest height. If there’s a chest pad, adjust it so you can reach without rounding your back.",
-  "Pull your elbows back toward your ribs. Keep your chest still and wrists straight. Let your arms reach forward slowly without rocking.",
-  "M26 93H157 M51 78H74 M60 78V91 M76 54H82V91 M143 90V39 M121 54H141",
-  [
-   "M62 43L58 76 80 77 91 92 M61 53L86 54 110 54",
-   "M62 43L58 76 80 77 91 92 M61 53L50 65 76 56"
-  ],
-  [
-   63,
-   34
-  ]
- ],
- "incline-press": [
-  "Set the seat so handles start near upper-chest height. Keep head and back on the angled pad and feet flat.",
-  "Press up and forward with wrists straight and elbows below your shoulders. Bring handles back slowly without arching your lower back.",
-  "M21 93H157 M38 38L58 79H78 M64 79V92 M146 92V22H121",
-  [
-   "M45 42L59 76 82 77 89 92 M50 49L65 64 84 55",
-   "M45 42L59 76 82 77 89 92 M50 49L79 43 104 30"
-  ],
-  [
-   40,
-   33
-  ]
- ],
- "calf-press": [
-  "On a seated calf raise, put the balls of your feet on the edge of the step and set the thigh pad snugly above your knees.",
-  "Lower heels gently, then raise them by pushing through the balls of your feet. Keep knees still and don’t bounce.",
-  "M24 93H154 M45 73H72 M58 73V91 M88 90H119 M73 62H103L128 80V92",
-  [
-   "M58 45L61 71 95 71 92 92 106 86 M60 54L77 61 91 62",
-   "M58 45L61 71 95 69 100 81 106 86 M60 54L77 61 91 62"
-  ],
-  [
-   57,
-   35
-  ]
- ],
- "ab-crunch": [
-  "On a seated crunch machine, adjust the seat and chest or shoulder pad as shown on its placard. Keep both feet supported.",
-  "Exhale and bring your ribs toward your pelvis through a small range. Don’t yank with your arms or pull your neck forward.",
-  "M27 93H151 M48 38V76H80 M57 76V92 M128 92V39 M91 51H129 M84 92H109",
-  [
-   "M62 42L61 75 84 77 90 92 M63 49L75 55 91 53",
-   "M76 50L61 75 84 77 90 92 M72 57L82 66 99 62"
-  ],
-  [
-   [
-    62,
-    33
-   ],
-   [
-    79,
-    42
-   ]
-  ]
- ],
- "reverse-fly": [
-  "Face the pec deck’s chest pad. Set the seat so handles are near shoulder height and keep a small bend in your elbows.",
-  "Open your arms out to the sides without shrugging or arching. Stop around shoulder line and return slowly.",
-  "M26 92H153 M90 16V33 M82 52H98 M90 56V89 M64 77H116 M90 77V92",
-  [
-   "M90 44V70 M90 51L73 51 67 34 M90 51L107 51 113 34 M90 70L76 79 77 91 M90 70L104 79 103 91",
-   "M90 44V70 M90 51L66 52 44 53 M90 51L114 52 136 53 M90 70L76 79 77 91 M90 70L104 79 103 91"
-  ],
-  [
-   90,
-   35
-  ]
- ],
- "cardio": [
-  "Clip on the treadmill safety tether if provided. Begin at an easy pace before stepping up the speed; a bike or elliptical is fine too.",
-  "Walk 15–25 minutes at a pace where you can speak in full sentences. Stay upright with relaxed shoulders.",
-  "M20 89H150 M30 84H144 M125 83L141 40H112 M43 90V94 M130 90V94",
-  [
-   "M75 36L76 60 69 75 50 81 M76 60L92 71 101 82 M75 42L64 55 55 52",
-   "M83 36L81 60 93 73 109 82 M81 60L66 75 59 82 M83 42L95 53 105 47"
-  ],
-  [
-   [
-    75,
-    28
-   ],
-   [
-    83,
-    28
-   ]
-  ]
- ]
-};
+const guides={"leg-press":["Put feet about shoulder-width on the plate. Adjust the seat so you can bend your knees without your hips rolling off the pad.","Press through your whole foot. Keep knees in line with your toes and finish just short of locking them. Lower until just before your low back starts to lift."],"chest-press":["Set the seat so handles line up with mid-chest. Plant your feet and keep your back on the pad.","Press forward with wrists straight and elbows slightly below shoulder height. Return slowly without letting elbows drift far behind your body."],"lat-pulldown":["Set the thigh pad snugly over your legs and plant your feet. Hold the bar just wider than your shoulders.","Lean back slightly and drive elbows down, bringing the bar toward your upper chest. Let it rise slowly. Don’t swing or pull behind your neck."],"leg-curl":["Align the side of your knee with the hinge. Put the roller just above the heel and secure the thigh pad.","Curl the roller down and back without lifting your hips. Return slowly without letting the stack slam."],"lateral-raise":["Adjust the seat so the elbow pads meet your outer upper arms just above the elbows, with feet flat.","Lead with your elbows and lift out to the sides to no higher than shoulder level. Keep shoulders down and don’t lean back."],"leg-extension":["Line up your knees with the hinge and set the front roller just above your ankles. Keep your back against the pad.","Straighten the knees smoothly in a comfortable range. Pause briefly, then lower slowly. Don’t kick or swing."],"row":["Set the seat so the handles are around lower-chest height. If there’s a chest pad, adjust it so you can reach without rounding your back.","Pull your elbows back toward your ribs. Keep your chest still and wrists straight. Let your arms reach forward slowly without rocking."],"incline-press":["Set the seat so handles start near upper-chest height. Keep head and back on the angled pad and feet flat.","Press up and forward with wrists straight and elbows below your shoulders. Bring handles back slowly without arching your lower back."],"calf-press":["On a seated calf raise, put the balls of your feet on the edge of the step and set the thigh pad snugly above your knees.","Lower heels gently, then raise them by pushing through the balls of your feet. Keep knees still and don’t bounce."],"ab-crunch":["On a seated crunch machine, adjust the seat and chest or shoulder pad as shown on its placard. Keep both feet supported.","Exhale and bring your ribs toward your pelvis through a small range. Don’t yank with your arms or pull your neck forward."],"reverse-fly":["Face the pec deck’s chest pad. Set the seat so handles are near shoulder height and keep a small bend in your elbows.","Open your arms out to the sides without shrugging or arching. Stop around shoulder line and return slowly."],"cardio":["Clip on the treadmill safety tether if provided. Begin at an easy pace before stepping up the speed; a bike or elliptical is fine too.","Walk 15–25 minutes at a pace where you can speak in full sentences. Stay upright with relaxed shoulders."]};
+const photos={"leg-press":["https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Young_man_using_a_leg_press_machine_at_the_gym.jpg/500px-Young_man_using_a_leg_press_machine_at_the_gym.jpg","https://commons.wikimedia.org/wiki/File:Young_man_using_a_leg_press_machine_at_the_gym.jpg","Nenad Stojkovic · CC BY 2.0","Leg press in use","by/2.0"],"chest-press":["https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Girl_doing_chest_press_machine_exercise.jpg/960px-Girl_doing_chest_press_machine_exercise.jpg","https://commons.wikimedia.org/wiki/File:Girl_doing_chest_press_machine_exercise.jpg","Tyler Read / PTPioneer · CC BY 2.0","Seated chest press in use","by/2.0"],"lat-pulldown":["https://cdn.ncbi.nlm.nih.gov/pmc/blobs/751b/10970847/2b8d818ef98b/jcm-13-01712-g004.jpg","https://pmc.ncbi.nlm.nih.gov/articles/PMC10970847/","Kaczmarczyk et al., fig. 4(d) · CC BY 4.0","Lat pulldown is panel d","by/4.0"],"leg-curl":["https://cdn.ncbi.nlm.nih.gov/pmc/blobs/751b/10970847/2b8d818ef98b/jcm-13-01712-g004.jpg","https://pmc.ncbi.nlm.nih.gov/articles/PMC10970847/","Kaczmarczyk et al., fig. 4(b) · CC BY 4.0","Seated leg curl is panel b","by/4.0"],"leg-extension":["https://cdn.ncbi.nlm.nih.gov/pmc/blobs/751b/10970847/2b8d818ef98b/jcm-13-01712-g004.jpg","https://pmc.ncbi.nlm.nih.gov/articles/PMC10970847/","Kaczmarczyk et al., fig. 4(a) · CC BY 4.0","Leg extension is panel a","by/4.0"],"row":["https://upload.wikimedia.org/wikipedia/commons/0/0a/Woman_using_a_seated_cable_row_machine_at_the_gym.jpg","https://commons.wikimedia.org/wiki/File:Woman_using_a_seated_cable_row_machine_at_the_gym.jpg","Miguel Angel Omaña Rojas · CC0","Seated cable row variation","publicdomain/zero/1.0"],"incline-press":["https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Chest_Incline.jpg/500px-Chest_Incline.jpg","https://commons.wikimedia.org/wiki/File:Chest_Incline.jpg","Aliva Sahoo · CC BY-SA 4.0","Incline chest press equipment","by-sa/4.0"],"calf-press":["https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Seated_calf_machine.jpg/500px-Seated_calf_machine.jpg","https://commons.wikimedia.org/wiki/File:Seated_calf_machine.jpg","Teemeah · CC BY-SA 4.0","Seated calf raise equipment","by-sa/4.0"],"ab-crunch":["https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/M%C3%A1quina_de_entrenamiento_%28Abdominales%29_-_A740088.jpg/250px-M%C3%A1quina_de_entrenamiento_%28Abdominales%29_-_A740088.jpg","https://commons.wikimedia.org/wiki/File:M%C3%A1quina_de_entrenamiento_(Abdominales)_-_A740088.jpg","Rjcastillo · CC BY 4.0","Abdominal training equipment (example model)","by/4.0"],"reverse-fly":["https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Pec_deck_Fly.jpg/500px-Pec_deck_Fly.jpg","https://commons.wikimedia.org/wiki/File:Pec_deck_Fly.jpg","Aliva Sahoo · CC BY-SA 4.0","Pec deck equipment; check for reverse mode","by-sa/4.0"],"lateral-raise":[null,"https://www.titaniumstrength.com/productpdf/download/file/id/784/name/Selectorised_Standing_Lateral_Raise.pdf/","Titanium Strength · manufacturer photos","See the manufacturer’s machine photos",""],"cardio":["https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Young_man_running_on_treadmill_during_sports_training_in_a_gym.jpg/960px-Young_man_running_on_treadmill_during_sports_training_in_a_gym.jpg","https://commons.wikimedia.org/wiki/File:Young_man_running_on_treadmill_during_sports_training_in_a_gym.jpg","Nenad Stojkovic · CC BY 2.0","Treadmill in use; your session is a walk","by/2.0"]};
 const firstLoad=k=>k==='C'?'Start at the lightest setting. Keep 3–4 clean reps in reserve throughout the session.':'Start at the lightest setting (or empty sled on a plate-loaded machine). Try 8 controlled practice reps. If that felt very easy, rest and move up one small step. Use a load that lets you finish your target reps with 2–3 clean reps left.';
 function loadAdvice(k,reps,sets){
  if(!sets?.length)return firstLoad(k);
@@ -238,43 +70,35 @@ if(typeof document!=='undefined'){
  function save(next){if(!readable)throw Error('Existing browser data could not be opened. Nothing overwritten.');try{localStorage.setItem(key,JSON.stringify(next));}catch{throw Error('Browser storage is unavailable. Nothing saved.');}state=next;}
  const byDate=(a,b)=>b.date.localeCompare(a.date);
  const name=k=>Object.values(plans).flat().find(e=>e[0]===k)?.[1]??k;
- const next=()=>nextFull(state.work);
+ 
  function el(tag,text){const e=document.createElement(tag);if(text!=null)e.textContent=text;return e;}
 
- function preview(id,title){
-  const [, ,machine,poses,heads]=guides[id];
-  const ns='http://www.w3.org/2000/svg';
-  const svg=(tag,attrs={})=>{const n=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);return n;};
-  const board=svg('svg',{viewBox:'0 0 380 128',width:'100%',role:'img','aria-label':title+': schematic machine and movement, start and working positions'});
-  board.append(svg('rect',{width:380,height:128,rx:12,fill:'#e5eadf'}));
-  for(let i=0;i<2;i++){
-   const p=svg('g',{transform:'translate('+(i?194:5)+' 5)'});
-   p.append(svg('rect',{width:181,height:117,rx:9,fill:i?'#123b2e':'#f9fbf4'}));
-   p.append(svg('path',{d:machine,fill:'none',stroke:i?'#99b5a8':'#839889','stroke-width':5,'stroke-linecap':'round','stroke-linejoin':'round'}));
-   const [cx,cy]=Array.isArray(heads[0])?heads[i]:heads;
-   const tone=i?'#c7ed65':'#245e49';
-   p.append(svg('path',{d:poses[i],fill:'none',stroke:tone,'stroke-width':4,'stroke-linecap':'round','stroke-linejoin':'round'}),svg('circle',{cx,cy,r:6,fill:'none',stroke:tone,'stroke-width':3}));
-   const label=svg('text',{x:12,y:109,fill:i?'#f1f8ed':'#123b2e','font-size':10,'font-weight':750});
-   label.textContent=i?(id==='cardio'?'EASY PACE':'WORKING POSITION'):'START POSITION';p.append(label);board.append(p);
+ function photo(id,thumbnail=false){
+  const entry=photos[id], f=el('figure');
+  const [url,source,credit,alt,license]=entry;
+  f.className=thumbnail?'thumb':'exercise-photo';
+  const link=el('a',url?'Photo source':alt);link.href=source;link.target='_blank';link.rel='noopener noreferrer';
+  if(url){
+   const img=el('img');img.alt=alt;img.src=url;img.loading=thumbnail?'eager':'lazy';img.decoding='async';img.referrerPolicy='no-referrer';
+   img.className=id==='lat-pulldown'||id==='leg-curl'||id==='leg-extension'?'reference-plate':'';
+   img.addEventListener('error',()=>{img.hidden=true;f.classList.add('photo-unavailable');});
+   f.append(img);
   }
-  return board;
+  if(!thumbnail){
+   const caption=el('figcaption',alt+' · '+credit+' · ');caption.append(link);
+   if(license){const l=el('a',' · License');l.href='https://creativecommons.org/'+(license.startsWith('publicdomain')?'':'licenses/')+license+'/';l.target='_blank';l.rel='noopener noreferrer';caption.append(l);}
+   if(id==='chest-press'){const site=el('a',' · PTPioneer');site.href='https://www.ptpioneer.com/';site.target='_blank';site.rel='noopener noreferrer';caption.append(site);}
+   f.append(caption);
+  }
+  return f;
  }
  function labeled(parent,key,value){const p=el('p');p.append(el('strong',key+' '),document.createTextNode(value));parent.append(p);}
  function coachCard(f,id,title){
-   f.append(preview(id,title));
+   f.append(photo(id));
    labeled(f,'Set up:',guides[id][0]);labeled(f,'Do the rep:',guides[id][1]);
  }
- const firstHeading=$('train').querySelector('h2');
- const trainingForm=$('workform'), logTitle=trainingForm.previousElementSibling;
- const intro=el('p','Choose your session below. Each illustration shows the machine and two positions. Your gym’s model may look different, so check its placard and ask a trainer to confirm the setup on your first visit.');
- logTitle.textContent='Guided machine workout';
- $('train').insertBefore(logTitle,firstHeading);
- $('train').insertBefore(intro,firstHeading);
- $('train').insertBefore(trainingForm,firstHeading);
- const month=el('details');month.append(el('summary','Month-end coaching review'),el('p','In History & backup, open your last two sessions. When we review the plan, tell me the machine, load, reps and whether it felt easy, right or too heavy. We’ll decide what to keep, raise or lower. Don’t push through pain or wait until month-end to lower a load that breaks your form.'));
- $('train').append(month);
  function draw(){
-  $('next').textContent='Session '+next();const k=$('workout').value;
+  const k=$('workout').value;
   const cards=plans[k].map(([id,title,reps,cue])=>{
    const f=el('fieldset');f.append(el('legend',title+' · 2 × '+reps));coachCard(f,id,title);const hint=el('p',cue);hint.className='hint';f.append(hint);
    const last=[...state.work].sort(byDate).flatMap(w=>w.entries.filter(e=>e.key===id).map(e=>[w.date,e.sets]))[0];
@@ -292,11 +116,119 @@ if(typeof document!=='undefined'){
   }
   $('exs').replaceChildren(...cards);
  }
+ const scheduleKey=key+':schedule';
+ const SA='Asia/Riyadh';
+ const saDate=()=>{const pa=new Intl.DateTimeFormat('en-CA',{timeZone:SA,year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());const o=Object.fromEntries(pa.map(p=>[p.type,p.value]));return o.year+'-'+o.month+'-'+o.day;};
+ const addDay=(date,n)=>{const d=new Date(date+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10);};
+ const scheduleDays=str=>{
+  const [version,date,shifts,workouts]=String(str).split('.');
+  if(version!=='v1'||!validDate(date)||!/^[ONDR]{1,120}$/.test(shifts??'')||!/^[-ABC]{1,120}$/.test(workouts??'')||shifts.length!==workouts.length) return [];
+  if([...workouts].some((x,i)=>x!=='-'&&shifts[i]!=='O'))return [];
+  return [...shifts].map((shift,i)=>({date:addDay(date,i),shift,session:workouts[i]}));
+ };
+ let roster=[];
+ try{
+   const setup=location.hash.startsWith('#setup=')?location.hash.slice(7):'';
+   if(setup){
+    historyReplace();
+    if(scheduleDays(setup).length){
+     roster=scheduleDays(setup);
+     try{localStorage.setItem(scheduleKey,setup);}catch{}
+    }
+   }else roster=scheduleDays(localStorage.getItem(scheduleKey)??'');
+ }catch{}
+ function historyReplace(){globalThis.history.replaceState(null,'',location.pathname+location.search);}
+ const pretty=date=>new Intl.DateTimeFormat('en-GB',{timeZone:'UTC',weekday:'short',day:'numeric',month:'short'}).format(new Date(date+'T00:00:00Z'));
+ const shifts={O:'Off',N:'Night shift · 7 p.m.–7 a.m.',D:'Day shift · 7 a.m.–7 p.m.',R:'Shift'};
+ const decisionsKey=scheduleKey+':decisions';
+ let choices={};
+ try{choices=JSON.parse(localStorage.getItem(decisionsKey)||'{}')||{};}catch{}
+ const named=(d)=>sessionName(d.session)+' · '+pretty(d.date)+', 5 p.m. Saudi time';
+ const isRecovery=d=>d.shift==='O'&&roster.find(p=>p.date===addDay(d.date,-1))?.shift==='N';
+ function effective(){
+  const today=saDate(), taken=new Set(), out=[];
+  const scheduled=roster.filter(d=>d.session!=='-');
+  const completions=[...state.work].filter(w=>roster.some(d=>d.date===w.date)).sort((a,b)=>a.date.localeCompare(b.date));
+  for(const original of scheduled){
+   const hit=completions.find(w=>w.kind===original.session&&w.date>=original.date&&!taken.has(w.date));
+   if(hit){taken.add(hit.date);continue;}
+   const day=roster.find(d=>d.date>=today&&d.date>=original.date&&d.shift==='O'&&!isRecovery(d)&&choices[d.date]!=='no'&&!taken.has(d.date)&&!completions.some(w=>w.date===d.date));
+   if(day){taken.add(day.date);out.push({...day,session:original.session,original:original.date});}
+  }
+  return out.sort((a,b)=>a.date.localeCompare(b.date));
+ }
+ function saveChoice(date,answer){
+   choices={...choices,[date]:answer};try{localStorage.setItem(decisionsKey,JSON.stringify(choices));}catch{}
+ }
+ function btn(title,fn){const b=el('button',title);b.type='button';b.addEventListener('click',fn);return b;}
+ function schedule(){
+  const list=$('schedule-list');list.replaceChildren();
+  if(!roster.length){list.append(el('p','Open your private setup link in Safari once to load your roster on this iPhone. Your schedule is not in the public site.'));return;}
+  const today=saDate(), upcoming=roster.filter(d=>d.date>=today), plan=effective(), next=plan[0];
+  if(!upcoming.length){list.append(el('p','This roster has ended. Use the next roster to plan more sessions.'));return;}
+  if(next){
+   const callout=el('div');callout.className='next-plan';
+   callout.append(el('p','NEXT WORKOUT'),el('h3',named(next)));
+   if(next.original<next.date)callout.append(el('p','Moved from '+pretty(next.original)+' to an eligible day off.'));
+   const actions=el('div');actions.className='buttons';
+   const yes=btn(choices[next.date]==='yes'?'✓ Confirmed':'Yes, I’ll train',()=>{saveChoice(next.date,'yes');schedule();});yes.className='primary';
+   const no=btn('Not this day',()=>{saveChoice(next.date,'no');schedule();});
+   actions.append(yes,no);callout.append(actions);list.append(callout);
+  }else list.append(el('p','No workouts fit the remaining days on this roster.'));
+  const skipped=upcoming.filter(d=>choices[d.date]==='no');
+  if(skipped.length){const last=skipped.at(-1);list.append(btn('Undo skip for '+pretty(last.date),()=>{saveChoice(last.date,'');schedule();}));}
+  const agenda=el('details');agenda.open=true;agenda.append(el('summary','Upcoming days'));
+  for(const d of upcoming){
+   const line=el('div');line.className='schedule-row';
+   const assigned=plan.find(p=>p.date===d.date);
+   const off=isRecovery(d)?'Off after 7 a.m. · recover first':shifts[d.shift];
+   line.append(el('strong',pretty(d.date)+(d.date===today?' · Today':'')),el('span',assigned?off+' · '+sessionName(assigned.session)+', 5 p.m.':off+(choices[d.date]==='no'?' · Gym deferred':'')));agenda.append(line);
+  }list.append(agenda);
+ }
+ const sectionKeys=['home','schedule','train','food','history'];
+ function show(which){
+   for(const k of sectionKeys)$(k).hidden=k!==which;
+   for(const b of document.querySelectorAll('nav button')){if(b.dataset.panel===which)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');}
+   if(which==='schedule')schedule();
+   if(which==='history')history();
+   if(which==='food'){if($('fooddate').value!==saDate())$('fooddate').value=saDate();loadFood();}
+   if(which==='train')startTraining();
+   document.body.classList.toggle('on-home',which==='home');window.scrollTo(0,0);
+ }
+ function startTraining(){
+  const day=saDate(), shift=roster.find(x=>x.date===day), plan=effective();
+  const d=plan.find(x=>x.date===day), nextDay=plan.find(x=>x.date>day), info=$('training-today');
+  const previously=state.work.some(w=>w.date===day);
+  $('workform').hidden=!d||previously;
+  if(d&&!previously){
+   $('workdate').value=day;$('workout').value=d.session;
+   info.textContent=sessionName(d.session)+' today.'+(d.original<day?' Carried over from '+pretty(d.original)+'.':'')+' Suggested time: 5 p.m. Saudi time.';
+   draw();
+  }else{
+   const lead=previously?'Today’s workout is already logged.':!roster.length?'Load your private roster from the setup link first.':shift?(shift.shift!=='O'?'No workout on a shift day.':choices[day]==='no'?'You deferred training today.':isRecovery(shift)?'Recovery day after nights.':'No workout planned today.'):'No verified workout for today.';
+   info.textContent=lead+(nextDay?' Next: '+named(nextDay)+'.':'');
+  }
+ }
+ const targets={cal:2350,protein:150,carbs:280,fat:70};
+ const badges={cal:'🔥 Calories',protein:'💪 Protein',carbs:'🍚 Carbs',fat:'🥑 Fat'};
+ function remaining(){
+  const data=state.food.find(x=>x.date===$('fooddate').value);
+  $('remaining').replaceChildren(...Object.entries(targets).map(([k,total])=>{
+   const used=data?.[k]??0,d=el('div');const unit=k==='cal'?' kcal':' g';
+   d.append(el('span',k==='cal'?'🔥 Calories left today':badges[k]),el('strong',Math.max(0,total-used).toLocaleString()+unit),el('small',used>total?(used-total).toLocaleString()+unit+' over target':used.toLocaleString()+unit+' logged of '+total.toLocaleString()));return d;
+  }));
+ }
+ function addFood(previous,meal){
+   const out={date:meal.date}; for(const k of nutrition){
+    const amount=meal[k]; const before=previous?.[k];
+    out[k]=k==='weight'?amount??before??null:amount==null?before??null:(before??0)+amount;
+   }return out;
+ }
  const setEstimate=()=>{
    const [p,f,c]=['protein','fat','carbs'].map(k=>num($(k).value));
    $('estimate').textContent=[p,f,c].every(x=>x!==null)?'Estimated from macros: '+macro(p,f,c).toLocaleString()+' kcal. You can override it with the package label.':'';
  };
- function loadFood(){const d=state.food.find(x=>x.date===$('fooddate').value);for(const k of nutrition)$(k).value=d?.[k]??'';setEstimate();}
+ function loadFood(){for(const k of nutrition)$(k).value='';setEstimate();remaining();}
  function history(){
   const avg=weekAverage(state.food);
   $('stats').replaceChildren(...[['Workouts',state.work.length],['Check-ins',state.food.length],['7-day avg weight',avg?avg.mean.toFixed(1)+' kg':'No entries'],['Weigh-ins this week',avg?.count??0]].map(([label,v])=>{let d=el('div');d.append(el('b',v),el('span',label));return d;}));
@@ -306,12 +238,21 @@ if(typeof document!=='undefined'){
   if(!state.food.length)fo.append(el('p','No check-ins logged yet.'));
   for(const x of [...state.food].sort(byDate)){const d=el('div');d.className='log';const units={cal:' kcal',protein:' g protein',fat:' g fat',carbs:' g carbs',weight:' kg'};d.append(el('b',x.date+' · '),el('span',nutrition.filter(k=>x[k]!=null).map(k=>x[k]+units[k]).join(' · ')));fo.append(d);}
  }
- $('workdate').value=$('fooddate').value=iso();
- $('workout').value=next();draw();loadFood();history();
- $('workout').addEventListener('change',()=>{draw();$('workstatus').textContent='';});
+ $('workdate').value=$('fooddate').value=saDate();
+ loadFood();history();
+ let observedDay=saDate();
+ function syncNewDay(){
+  const day=saDate();if(day===observedDay)return;observedDay=day;
+  $('fooddate').value=day;loadFood();$('foodstatus').textContent='';
+  if(!$('schedule').hidden)schedule();
+  if(!$('train').hidden)startTraining();
+ }
+ window.addEventListener('focus',syncNewDay);
+ document.addEventListener('visibilitychange',syncNewDay);
+ window.setInterval(syncNewDay,1000);
  $('fooddate').addEventListener('change',loadFood);
  ['protein','fat','carbs'].forEach(k=>$(k).addEventListener('input',setEstimate));
- document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('nav button').forEach(t=>{if(t===b)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current');$(t.dataset.panel).hidden=t!==b;});if(b.dataset.panel==='history')history();}));
+ document.querySelectorAll('[data-panel]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.panel)));
  $('workform').addEventListener('submit',event=>{
   event.preventDefault();const status=$('workstatus');try{
    const kind=$('workout').value,date=$('workdate').value,entries=[];
@@ -320,21 +261,22 @@ if(typeof document!=='undefined'){
    }
    if(!validDate(date)||!entries.length)throw Error('Add a date and at least one completed set.');
    const id=globalThis.crypto?.randomUUID?.()??Date.now().toString(36)+Math.random().toString(36).slice(2);
-   save({...state,work:[{id,kind,date,note:$('note').value,entries},...state.work]});$('note').value='';$('workout').value=next();draw();history();status.textContent='Saved '+sessionName(kind)+' for '+date+'.';
+   save({...state,work:[{id,kind,date,note:$('note').value,entries},...state.work]});$('note').value='';history();startTraining();status.textContent='Saved '+sessionName(kind)+' for '+date+'.';
   }catch(e){status.textContent=e.message;}
  });
  $('foodform').addEventListener('submit',event=>{
   event.preventDefault();const status=$('foodstatus');try{
+   if($('fooddate').value!==saDate()){syncNewDay();throw Error('A new day started. Re-enter your meal to log it today.');}
    let x={date:$('fooddate').value};for(const k of nutrition)x[k]=num($(k).value);
    if(x.cal===null&&['protein','fat','carbs'].every(k=>x[k]!==null))x.cal=macro(x.protein,x.fat,x.carbs);
    if(!validDate(x.date)||!nutrition.some(k=>x[k]!==null))throw Error('Add a date and at least one number.');
-   save(merge(state,clean({version:1,work:[],food:[x]})));loadFood();history();status.textContent='Saved check-in for '+x.date+'.';
+   const previous=state.food.find(r=>r.date===x.date);const corrected={...x};for(const k of nutrition)if(x[k]===null)corrected[k]=previous?.[k]??null;const combined=event.submitter?.value==='replace'?corrected:addFood(previous,x);save(merge(state,clean({version:1,work:[],food:[combined]})));loadFood();history();status.textContent=event.submitter?.value==='replace'?'Daily totals updated.':'Added to today’s totals.';
   }catch(e){status.textContent=e.message;}
  });
  $('export').addEventListener('click',()=>{
    const url=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));const a=el('a');a.href=url;a.download='offshift-backup-'+iso()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),5000);$('backupstatus').textContent='Backup exported.';
  });
  $('import').addEventListener('change',async event=>{
-  const f=event.target.files[0];if(!f)return;try{if(f.size>4000000)throw Error('Backup exceeds 4 MB.');const loaded=clean(JSON.parse(await f.text()));save(merge(state,loaded));draw();loadFood();history();$('backupstatus').textContent='Imported '+loaded.work.length+' workouts and '+loaded.food.length+' check-ins.';}catch(e){$('backupstatus').textContent='Import failed: '+e.message;}event.target.value='';
+  const f=event.target.files[0];if(!f)return;try{if(f.size>4000000)throw Error('Backup exceeds 4 MB.');const loaded=clean(JSON.parse(await f.text()));save(merge(state,loaded));loadFood();history();$('backupstatus').textContent='Imported '+loaded.work.length+' workouts and '+loaded.food.length+' check-ins.';}catch(e){$('backupstatus').textContent='Import failed: '+e.message;}event.target.value='';
  });
 }

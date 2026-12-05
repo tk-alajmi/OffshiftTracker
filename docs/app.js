@@ -128,9 +128,15 @@ if(typeof document!=='undefined'){
  };
  let roster=[];
  try{
-   const setup=location.hash.startsWith('#setup=')?location.hash.slice(7):'';
+   const params=new URLSearchParams(location.hash.slice(1)), setup=params.get('setup'), supplied=params.get('welcome');
+   if(setup||supplied)historyReplace();
+   const welcomeKey=key+':welcome';
+   const validWelcome=x=>typeof x==='string'&&x.length<=48&&/^[\p{L}\p{M} .'-]+$/u.test(x);
+   let greeting='';
+   if(validWelcome(supplied)){greeting=supplied.trim();try{localStorage.setItem(welcomeKey,greeting);}catch{}}
+   else {try{greeting=localStorage.getItem(welcomeKey)||'';}catch{}}
+   if(validWelcome(greeting))$('home-title').textContent='Welcome, '+greeting+'.';
    if(setup){
-    historyReplace();
     if(scheduleDays(setup).length){
      roster=scheduleDays(setup);
      try{localStorage.setItem(scheduleKey,setup);}catch{}

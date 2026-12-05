@@ -218,19 +218,35 @@ if(typeof document!=='undefined'){
    if(which==='train')startTraining();
    document.body.classList.toggle('on-home',which==='home');window.scrollTo(0,0);
  }
+ function lineup(kind,label){
+  const p=$('training-plan');p.hidden=!kind;
+  $('training-lineup').replaceChildren();
+  if(!kind)return;
+  $('training-label').textContent=label;
+  $('training-session').textContent=sessionName(kind);
+  if(kind==='C')$('training-lineup').append(el('li','Easy cardio · 15–25 min'));
+  for(const [,exercise,reps] of plans[kind]){
+   const li=el('li');li.append(el('span',exercise),el('strong','2 × '+reps));$('training-lineup').append(li);
+  }
+ }
  function startTraining(){
   const day=saDate(), shift=roster.find(x=>x.date===day), plan=effective();
   const d=plan.find(x=>x.date===day), nextDay=plan.find(x=>x.date>day), info=$('training-today');
-  const decision=recommend(d?.session,state.work,day);
   const previously=state.work.some(w=>w.date===day);
-  $('workform').hidden=!decision?.session||previously;
-  if(decision?.session&&!previously){
+  const decision=recommend(d?.session,state.work,day);
+  const active=!!decision?.session&&!previously;
+  $('workform').hidden=!active;
+  if(active){
+   $('training-heading').textContent='Today’s workout';
    $('workdate').value=day;$('workout').value=decision.session;
-   info.textContent=sessionName(decision.session)+' today. '+decision.reason;
+   lineup(decision.session,pretty(day)+' · TRAIN TODAY');
+   info.textContent=decision.reason;
    draw();
   }else{
-   const lead=previously?'Today’s workout is already logged.':decision?.reason?decision.reason:!roster.length?'No roster is available for these dates.':shift?(shift.shift!=='O'?'No workout on a shift day.':choices[day]==='no'?'You deferred training today.':isRecovery(shift)?'Recovery day after nights.':'No workout planned today.'):'No verified workout for today.';
-   info.textContent=lead+(nextDay?' Next: '+named(nextDay)+'.':'');
+   $('training-heading').textContent=previously?'Workout complete':shift?.shift==='O'&&!choices[day]?'Rest day':'No workout today';
+   const lead=previously?'Today’s workout is already logged.':decision?.reason?decision.reason:!roster.length?'No roster is available for these dates.':shift?(shift.shift!=='O'?'You’re on shift today.':choices[day]==='no'?'You deferred training today.':isRecovery(shift)?'Recover after your night shift.':'No lifting planned today.'):'No verified workout for today.';
+   info.textContent=lead;
+   lineup(nextDay?.session,nextDay?'NEXT · '+pretty(nextDay.date)+' · 5 P.M. SAUDI TIME':'');
   }
  }
  const targets={cal:2350,protein:150,carbs:280,fat:70};

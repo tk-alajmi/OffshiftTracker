@@ -111,9 +111,10 @@ if(typeof document!=='undefined'){
    f.append(photo(id));
    labeled(f,'Set up:',guides[id][0]);labeled(f,'Do the rep:',guides[id][1]);
  }
+ let recoveryOnly=false;
  function draw(){
   const k=$('workout').value;
-  const cards=plans[k].map(([id,title,reps,cue])=>{
+  const cards=(recoveryOnly?[]:plans[k]).map(([id,title,reps,cue])=>{
    const f=el('fieldset');f.append(el('legend',title+' · 2 × '+reps));coachCard(f,id,title);const hint=el('p',cue);hint.className='hint';f.append(hint);
    const last=[...state.work].sort(byDate).flatMap(w=>w.entries.filter(e=>e.key===id).map(e=>[w.date,e.sets]))[0];
    if(last){const p=el('p','Last: '+last[1].map(s=>s.load+' kg × '+s.reps).join(' / ')+' ('+last[0]+')');p.className='hint';f.append(p);}
@@ -127,7 +128,7 @@ if(typeof document!=='undefined'){
    }f.append(inputDetails);return f;
   });
   if(k==='C'){
-   const cardio=el('fieldset');cardio.append(el('legend','Easy cardio · 15–25 min'));coachCard(cardio,'cardio','Treadmill walk');cards.unshift(cardio);
+   const cardio=el('fieldset');cardio.append(el('legend',recoveryOnly?'Easy walk or bike · 10–20 min':'Easy cardio · 15–25 min'));if(recoveryOnly){cardio.append(photo('cardio'));labeled(cardio,'Keep it easy:','Walk or pedal at a pace where you can speak in full sentences. Skip it if you’re too tired.');}else coachCard(cardio,'cardio','Treadmill walk');cards.unshift(cardio);
   }
   $('exs').replaceChildren(...cards);
  }
@@ -172,7 +173,7 @@ if(typeof document!=='undefined'){
   const scheduled=roster.filter(d=>d.session!=='-');
   const completions=[...state.work].filter(w=>roster.some(d=>d.date===w.date)).sort((a,b)=>a.date.localeCompare(b.date));
   for(const original of scheduled){
-   const hit=completions.find(w=>w.kind===original.session&&w.date>=original.date&&!taken.has(w.date));
+   const hit=completions.find(w=>w.kind===original.session&&w.date>=addDay(original.date,-4)&&!taken.has(w.date));
    if(hit){taken.add(hit.date);continue;}
    const day=roster.find(d=>d.date>=today&&d.date>=original.date&&d.shift==='O'&&!isRecovery(d)&&choices[d.date]!=='no'&&!taken.has(d.date)&&!completions.some(w=>w.date===d.date));
    if(day){taken.add(day.date);out.push({...day,session:original.session,original:original.date});}
@@ -218,36 +219,41 @@ if(typeof document!=='undefined'){
    if(which==='train')startTraining();
    document.body.classList.toggle('on-home',which==='home');window.scrollTo(0,0);
  }
- function lineup(kind,label){
+ function lineup(kind,label,easy=false){
   const p=$('training-plan');p.hidden=!kind;
   $('training-lineup').replaceChildren();
   if(!kind)return;
   $('training-label').textContent=label;
-  $('training-session').textContent=sessionName(kind);
+  $('training-session').textContent=easy?'Easy recovery session':sessionName(kind);
+  if(easy){$('training-lineup').append(el('li','Easy walk or bike · 10–20 min'));return;}
   if(kind==='C')$('training-lineup').append(el('li','Easy cardio · 15–25 min'));
   for(const [,exercise,reps] of plans[kind]){
    const li=el('li');li.append(el('span',exercise),el('strong','2 × '+reps));$('training-lineup').append(li);
   }
  }
  function startTraining(){
-  const day=saDate(), shift=roster.find(x=>x.date===day), plan=effective();
-  const d=plan.find(x=>x.date===day), nextDay=plan.find(x=>x.date>day), info=$('training-today');
+  const day=saDate(), shift=roster.find(x=>x.date===day), plan=effective(), info=$('training-today');
+  const planned=plan.find(x=>x.date===day), nextDay=plan.find(x=>x.date>day);
   const previously=state.work.some(w=>w.date===day);
-  const decision=recommend(d?.session,state.work,day);
-  const active=!!decision?.session&&!previously;
-  $('workform').hidden=!active;
-  if(active){
-   $('training-heading').textContent='Today’s workout';
-   $('workdate').value=day;$('workout').value=decision.session;
-   lineup(decision.session,pretty(day)+' · TRAIN TODAY');
-   info.textContent=decision.reason;
-   draw();
-  }else{
-   $('training-heading').textContent=previously?'Workout complete':shift?.shift==='O'&&!choices[day]?'Rest day':'No workout today';
-   const lead=previously?'Today’s workout is already logged.':decision?.reason?decision.reason:!roster.length?'No roster is available for these dates.':shift?(shift.shift!=='O'?'You’re on shift today.':choices[day]==='no'?'You deferred training today.':isRecovery(shift)?'Recover after your night shift.':'No lifting planned today.'):'No verified workout for today.';
-   info.textContent=lead;
+  if(previously){
+   $('workform').hidden=true;
+   $('training-heading').textContent='Workout complete';
+   info.textContent='Today’s workout is logged. Your next recommendation reflects what you trained.';
    lineup(nextDay?.session,nextDay?'NEXT · '+pretty(nextDay.date)+' · 5 P.M. SAUDI TIME':'');
+   return;
   }
+  const candidate=planned?.session??nextDay?.session??nextFull(state.work);
+  const decision=recommend(candidate,state.work,day);
+  const afterNights=!!shift&&isRecovery(shift);
+  recoveryOnly=afterNights||!decision?.session;
+  const session=recoveryOnly?'C':decision.session;
+  $('workform').hidden=false;
+  $('training-heading').textContent='Today’s workout';
+  $('workdate').value=day;$('workout').value=session;
+  lineup(session,pretty(day)+(planned?' · TRAIN TODAY':' · FLEX SESSION'),recoveryOnly);
+  const note=afterNights?'Sleep first after nights. If you still feel like moving, keep it easy today.':recoveryOnly?'You’ve trained recently. If you want to move today, keep it easy.':decision.reason;
+  info.textContent=note+(shift&&shift.shift!=='O'?' Fit it around your shift, when you’re off the clock and rested.':'');
+  draw();
  }
  const targets={cal:2350,protein:150,carbs:280,fat:70};
  const badges={cal:'🔥 Calories',protein:'💪 Protein',carbs:'🍚 Carbs',fat:'🥑 Fat'};

@@ -5,12 +5,12 @@ const plans={
  ['chest-press','Machine chest press','8–12','Set seat so handles are around mid-chest. Keep feet planted.'],
  ['lat-pulldown','Lat pulldown','8–12','Set the thigh pad snugly. Pull in front toward the upper chest without swinging.'],
  ['leg-curl','Seated leg curl','10–15','Line up your knees with the machine’s pivot. Move slowly.'],
- ['lateral-raise','Machine lateral raise','12–15','Keep your shoulders relaxed. Use machine shoulder press at a light weight if unavailable.']
+ ['shoulder-press','Seated machine shoulder press','10–12','Start with the lightest setting. Skip this machine if overhead pressing causes pain.']
  ],
  B:[
  ['leg-extension','Leg extension','10–15','Match knees to the pivot, with pad above the ankle. Use a comfortable range.'],
  ['row','Seated machine row','8–12','Use a chest-supported machine if available. Keep your chest still; don’t jerk the handle.'],
- ['incline-press','Incline machine chest press','8–12','Keep your back supported. If there’s no incline machine, use the seated chest press.'],
+ ['chest-press','Machine chest press','8–12','Use the same machine and seat setting as Session A if you can.'],
  ['leg-curl','Seated leg curl','10–15','Line up your knees with the machine’s pivot. Lying machine leg curl is an alternative.'],
  ['calf-press','Machine calf raise','12–15','Move under control without bouncing.']
  ],
@@ -51,6 +51,10 @@ const validDate=x=>typeof x==='string'&&/^\d{4}-\d\d-\d\d$/.test(x)&&Number.isFi
 const val=(x,max,min=0)=>typeof x==='number'&&Number.isFinite(x)&&x>=min&&x<=max;
 const num=x=>x===''?null:Number(x);
 const validSet=s=>s&&val(s.load,1000)&&val(s.reps,100,1)&&Number.isInteger(s.reps);
+const oldExercises={A:{'lateral-raise':'Machine lateral raise'},B:{'incline-press':'Incline machine chest press'},C:{}};
+const bookletPages={'leg-press':'32, 66','chest-press':'5, 47','lat-pulldown':'7, 46','leg-curl':'32, 66','shoulder-press':'9, 46','leg-extension':'32, 66',row:'7, 47','calf-press':'32, 66','ab-crunch':'28','reverse-fly':'9, 47',cardio:'16, 28'};
+guides['shoulder-press']=['Set the seat so the handles start near shoulder height. Plant both feet and keep your hips and back on the pad. Start with wrists straight and elbows slightly forward of your torso.','Press up smoothly without arching your lower back. Lower slowly until the handles return to shoulder height, or stop sooner if that feels more comfortable.'];
+photos['shoulder-press']=['https://upload.wikimedia.org/wikipedia/commons/1/1f/ShoulderPressMachineExercise.JPG','https://commons.wikimedia.org/wiki/File:ShoulderPressMachineExercise.JPG','George Stepanek · CC BY-SA 3.0','Machine shoulder press: start and finish','by-sa/3.0'];
 const nutrition=['cal','protein','fat','carbs','weight'];
 const fieldBounds={cal:[9999],protein:[500],fat:[500],carbs:[999],weight:[400,25]};
 function clean(o){
@@ -58,7 +62,7 @@ function clean(o){
  const work=o.work.map(x=>{
   if(!x||typeof x.id!=='string'||x.id.length>100||!Object.hasOwn(plans,x.kind)||!validDate(x.date)||!Array.isArray(x.entries)||(!x.entries.length&&x.completed!==true)||x.entries.length>5)throw Error('Invalid workout.');
   return{id:x.id,kind:x.kind,date:x.date,...(x.completed===true?{completed:true}:{}),note:typeof x.note==='string'?x.note.slice(0,400):'',entries:x.entries.map(e=>{
-   if(!e||!plans[x.kind].some(z=>z[0]===e.key)||!Array.isArray(e.sets)||!e.sets.length||e.sets.length>2||!e.sets.every(validSet))throw Error('Invalid set.');
+   if(!e||!(plans[x.kind].some(z=>z[0]===e.key)||Object.hasOwn(oldExercises[x.kind],e.key))||!Array.isArray(e.sets)||!e.sets.length||e.sets.length>2||!e.sets.every(validSet))throw Error('Invalid set.');
    return{key:e.key,sets:e.sets.map(s=>({load:s.load,reps:s.reps}))};
   })};
  });
@@ -83,7 +87,7 @@ if(typeof document!=='undefined'){
  try{const old=localStorage.getItem(key);if(old)state=clean(JSON.parse(old));}catch{readable=false;$('workstatus').textContent='Browser data could not be read. New saves will not overwrite it.';}
  function save(next){if(!readable)throw Error('Existing browser data could not be opened. Nothing overwritten.');try{localStorage.setItem(key,JSON.stringify(next));}catch{throw Error('Browser storage is unavailable. Nothing saved.');}state=next;}
  const byDate=(a,b)=>b.date.localeCompare(a.date);
- const name=k=>Object.values(plans).flat().find(e=>e[0]===k)?.[1]??k;
+ const name=k=>Object.values(plans).flat().find(e=>e[0]===k)?.[1]??oldExercises.A[k]??oldExercises.B[k]??k;
  
  function el(tag,text){const e=document.createElement(tag);if(text!=null)e.textContent=text;return e;}
 
@@ -110,6 +114,7 @@ if(typeof document!=='undefined'){
  function coachCard(f,id,title){
    f.append(photo(id));
    labeled(f,'Set up:',guides[id][0]);labeled(f,'Do the rep:',guides[id][1]);
+   if(bookletPages[id]){const ref=el('p','Fit Pace booklet · PDF pages '+bookletPages[id]);ref.className='hint';f.append(ref);}
  }
  let recoveryOnly=false;
  function draw(){

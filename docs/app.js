@@ -126,7 +126,8 @@ if(typeof document!=='undefined'){
   if([...workouts].some((x,i)=>x!=='-'&&shifts[i]!=='O'))return [];
   return [...shifts].map((shift,i)=>({date:addDay(date,i),shift,session:workouts[i]}));
  };
- let roster=[];
+ const publishedRoster="v1.2026-12-03.OOOONNNNOOOONNNNOOOONNNNOOOOD.---A-----BCA-----BCA-----BCA-";
+ let roster=scheduleDays(publishedRoster);
  try{
    const params=new URLSearchParams(location.hash.slice(1)), setup=params.get('setup'), supplied=params.get('welcome');
    if(setup||supplied)historyReplace();
@@ -141,7 +142,7 @@ if(typeof document!=='undefined'){
      roster=scheduleDays(setup);
      try{localStorage.setItem(scheduleKey,setup);}catch{}
     }
-   }else roster=scheduleDays(localStorage.getItem(scheduleKey)??'');
+   }else {const saved=scheduleDays(localStorage.getItem(scheduleKey)??'');if(saved.length&&saved.at(-1).date>roster.at(-1).date)roster=saved;}
  }catch{}
  function historyReplace(){globalThis.history.replaceState(null,'',location.pathname+location.search);}
  const pretty=date=>new Intl.DateTimeFormat('en-GB',{timeZone:'UTC',weekday:'short',day:'numeric',month:'short'}).format(new Date(date+'T00:00:00Z'));
@@ -169,7 +170,7 @@ if(typeof document!=='undefined'){
  function btn(title,fn){const b=el('button',title);b.type='button';b.addEventListener('click',fn);return b;}
  function schedule(){
   const list=$('schedule-list');list.replaceChildren();
-  if(!roster.length){list.append(el('p','Open your private setup link in Safari once to load your roster on this iPhone. Your schedule is not in the public site.'));return;}
+  if(!roster.length){list.append(el('p','No roster is available for these dates.'));return;}
   const today=saDate(), upcoming=roster.filter(d=>d.date>=today), plan=effective(), next=plan[0];
   if(!upcoming.length){list.append(el('p','This roster has ended. Use the next roster to plan more sessions.'));return;}
   if(next){
@@ -211,7 +212,7 @@ if(typeof document!=='undefined'){
    info.textContent=sessionName(d.session)+' today.'+(d.original<day?' Carried over from '+pretty(d.original)+'.':'')+' Suggested time: 5 p.m. Saudi time.';
    draw();
   }else{
-   const lead=previously?'Today’s workout is already logged.':!roster.length?'Load your private roster from the setup link first.':shift?(shift.shift!=='O'?'No workout on a shift day.':choices[day]==='no'?'You deferred training today.':isRecovery(shift)?'Recovery day after nights.':'No workout planned today.'):'No verified workout for today.';
+   const lead=previously?'Today’s workout is already logged.':!roster.length?'No roster is available for these dates.':shift?(shift.shift!=='O'?'No workout on a shift day.':choices[day]==='no'?'You deferred training today.':isRecovery(shift)?'Recovery day after nights.':'No workout planned today.'):'No verified workout for today.';
    info.textContent=lead+(nextDay?' Next: '+named(nextDay)+'.':'');
   }
  }
